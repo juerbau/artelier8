@@ -63,6 +63,7 @@ export default function DashMySiteTracker() {
             body: JSON.stringify({
                 pathname,
                 matchKey: sessionRef.current.matchKey,
+                referrer: document.referrer,
             }),
         })
             .then((response) => {

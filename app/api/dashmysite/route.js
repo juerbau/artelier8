@@ -24,8 +24,10 @@ function isTrackablePath(pathname) {
 
 
 export async function POST(request) {
+
     try {
-        const { pathname, matchKey } = await request.json();
+        const { pathname, matchKey, referrer } = await request.json();
+
 
         // Eingaben aus dem Browser prüfen
         if (
@@ -48,16 +50,28 @@ export async function POST(request) {
             );
         }
 
+        const userAgent = request.headers.get("user-agent");
+        const platform = request.headers.get("sec-ch-ua-platform");
+        const browser = request.headers.get("sec-ch-ua");
+        const device = request.headers.get("sec-ch-ua-mobile");
+        const language = request.headers.get("Accept-Language");
+
         const response = await fetch(process.env.DASHMYSITE_API_URL, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${process.env.DASHMYSITE_API_SECRET}`,
+                ...(userAgent && { "User-Agent": userAgent }),
+                ...(platform && { "Sec-CH-UA-Platform": platform }),
+                ...(browser && { "Sec-CH-UA": browser }),
+                ...(device && { "Sec-CH-UA-Mobile": device }),
+                ...(language && { "Accept-Language": language }),
             },
             body: JSON.stringify({
                 siteKey: process.env.DASHMYSITE_SITE_KEY,
                 pathname,
                 matchKey,
+                referrer,
             }),
             cache: "no-store",
         });
