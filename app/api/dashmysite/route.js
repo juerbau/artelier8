@@ -55,6 +55,7 @@ export async function POST(request) {
         const browser = request.headers.get("sec-ch-ua");
         const device = request.headers.get("sec-ch-ua-mobile");
         const language = request.headers.get("Accept-Language");
+        const country = request.headers.get("x-vercel-ip-country");
 
         const response = await fetch(process.env.DASHMYSITE_API_URL, {
             method: "POST",
@@ -66,6 +67,7 @@ export async function POST(request) {
                 ...(browser && { "Sec-CH-UA": browser }),
                 ...(device && { "Sec-CH-UA-Mobile": device }),
                 ...(language && { "Accept-Language": language }),
+                ...(country && { "X-DashMySite-Country": country }),
             },
             body: JSON.stringify({
                 siteKey: process.env.DASHMYSITE_SITE_KEY,
