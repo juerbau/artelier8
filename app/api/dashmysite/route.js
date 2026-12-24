@@ -25,6 +25,17 @@ function isTrackablePath(pathname) {
 
 export async function POST(request) {
 
+    if (
+        !process.env.DASHMYSITE_API_URL ||
+        !process.env.DASHMYSITE_API_SECRET ||
+        !process.env.DASHMYSITE_SITE_KEY
+    ) {
+        return NextResponse.json(
+            { success: false },
+            { status: 503 }
+        );
+    }
+
     try {
         const { pathname, matchKey, referrer } = await request.json();
 
