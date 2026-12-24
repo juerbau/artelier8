@@ -45,15 +45,9 @@ export default function DashMySiteTracker() {
                 lastSeen: now,
             };
 
-            // console.log("[Pulse] Neue Session");
         } else {
             session.lastSeen = now;
         }
-
-        // console.log("[Pulse] Pageview", {
-        //     pathname,
-        //     matchKey: sessionRef.current.matchKey,
-        // });
 
         fetch("/api/dashmysite", {
             method: "POST",
