@@ -1,7 +1,6 @@
 import {roboto, robotoSerif} from "@/ui/fonts";
 import "@/app/globals.css";
 import {siteUrl} from "@/lib/site";
-import {Analytics} from "@vercel/analytics/next";
 import ScrollTopButton from "@/ui/components/ScrollTopButton";
 import DashMySiteTracker from "@/ui/components/DashMySiteTracker";
 
@@ -28,7 +27,6 @@ export default function RootLayout({children}) {
         <body className={`${robotoSerif.variable} ${roboto.variable} font-sans antialiased`}>
         {children}
         <ScrollTopButton/>
-        {/*<Analytics/>*/}
         <DashMySiteTracker/>
         </body>
         </html>
