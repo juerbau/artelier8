@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {SUPPORTED_LOCALES} from "@/lib/i18n/locales";
+import getReferrerOrigin from "@/lib/dashmysite/getReferrerOrigin.mjs";
 
 
 export const runtime = "nodejs";
@@ -46,6 +47,8 @@ export async function POST(request) {
             !pathname.startsWith("/") ||
             pathname.length > 2048 ||
             typeof matchKey !== "string" ||
+            pathname.includes("?") ||
+            pathname.includes("#") ||
             !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(matchKey)
         ) {
             return NextResponse.json(
@@ -84,7 +87,7 @@ export async function POST(request) {
                 siteKey: process.env.DASHMYSITE_SITE_KEY,
                 pathname,
                 matchKey,
-                referrer,
+                referrer: getReferrerOrigin(referrer),
             }),
             cache: "no-store",
         });

@@ -3,6 +3,7 @@
 import { SUPPORTED_LOCALES } from "@/lib/i18n/locales";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import getReferrerOrigin from "@/lib/dashmysite/getReferrerOrigin.mjs";
 
 const SESSION_TIMEOUT = 30 * 60 * 1000;
 
@@ -57,7 +58,7 @@ export default function DashMySiteTracker() {
             body: JSON.stringify({
                 pathname,
                 matchKey: sessionRef.current.matchKey,
-                referrer: document.referrer,
+                referrer: getReferrerOrigin(document.referrer),
             }),
         })
             .then((response) => {
