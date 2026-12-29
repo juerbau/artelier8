@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import getReferrerOrigin from "@/lib/dashmysite/getReferrerOrigin.mjs";
 import isTrackablePath from "@/lib/dashmysite/isTrackablePath.mjs";
 import { trackingConfig } from "@/lib/dashmysite/trackingConfig";
+import useTrackingConsent from "@/lib/dashmysite/useTrackingConsent";
+import { getTrackingConsent } from "@/lib/dashmysite/trackingConsent.mjs";
 
 const SESSION_TIMEOUT = 30 * 60 * 1000;
 
@@ -12,8 +14,14 @@ const SESSION_TIMEOUT = 30 * 60 * 1000;
 export default function DashMySiteTracker() {
     const pathname = usePathname();
     const sessionRef = useRef(null);
+    const consent = useTrackingConsent();
 
     useEffect(() => {
+
+        if (consent !== true || getTrackingConsent() !== true) {
+            sessionRef.current = null;
+            return;
+        }
 
         if (!isTrackablePath(pathname, trackingConfig)) {
             return;
@@ -58,7 +66,7 @@ export default function DashMySiteTracker() {
                 console.error("[DashMySite] Network error:", error);
             });
 
-    }, [pathname]);
+    }, [pathname, consent]);
 
     return null;
 }
