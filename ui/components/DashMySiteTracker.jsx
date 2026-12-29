@@ -1,36 +1,21 @@
 "use client";
 
-import { SUPPORTED_LOCALES } from "@/lib/i18n/locales";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import getReferrerOrigin from "@/lib/dashmysite/getReferrerOrigin.mjs";
+import isTrackablePath from "@/lib/dashmysite/isTrackablePath.mjs";
+import { trackingConfig } from "@/lib/dashmysite/trackingConfig";
 
 const SESSION_TIMEOUT = 30 * 60 * 1000;
 
-function shouldTrackPath(pathname) {
-    const segments = pathname.split("/").filter(Boolean);
-
-    const locale = segments[0];
-    const page = segments[1];
-
-    if (!SUPPORTED_LOCALES.includes(locale)) {
-        return false;
-    }
-
-    if (page === "message" || page === "order") {
-        return false;
-    }
-
-    return true;
-}
 
 export default function DashMySiteTracker() {
     const pathname = usePathname();
-
     const sessionRef = useRef(null);
 
     useEffect(() => {
-        if (!pathname || !shouldTrackPath(pathname)) {
+
+        if (!isTrackablePath(pathname, trackingConfig)) {
             return;
         }
 

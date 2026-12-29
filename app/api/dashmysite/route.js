@@ -1,27 +1,9 @@
 import { NextResponse } from "next/server";
-import {SUPPORTED_LOCALES} from "@/lib/i18n/locales";
 import getReferrerOrigin from "@/lib/dashmysite/getReferrerOrigin.mjs";
-
+import isTrackablePath from "@/lib/dashmysite/isTrackablePath.mjs";
+import { trackingConfig } from "@/lib/dashmysite/trackingConfig";
 
 export const runtime = "nodejs";
-
-
-function isTrackablePath(pathname) {
-    const segments = pathname.split("/").filter(Boolean);
-
-    const locale = segments[0];
-    const page = segments[1];
-
-    if (!SUPPORTED_LOCALES.includes(locale)) {
-        return false;
-    }
-
-    if (page === "message" || page === "order") {
-        return false;
-    }
-
-    return true;
-}
 
 
 export async function POST(request) {
@@ -57,7 +39,7 @@ export async function POST(request) {
             );
         }
 
-        if (!isTrackablePath(pathname)) {
+        if (!isTrackablePath(pathname, trackingConfig)) {
             return NextResponse.json(
                 { success: false },
                 { status: 400 }
@@ -106,7 +88,7 @@ export async function POST(request) {
 
         return NextResponse.json({ success: true });
     } catch (error) {
-        console.error("ARTelier8 DashMySite proxy error:", error);
+        console.error("DashMySite proxy error:", error);
 
         return NextResponse.json(
             { success: false },
