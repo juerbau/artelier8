@@ -74,6 +74,12 @@ export async function POST(request) {
             cache: "no-store",
         });
 
+        if (response.status === 204) {
+            return new NextResponse(null, {
+                status: 204
+            });
+        }
+
         if (!response.ok) {
             console.error(
                 "DashMySite tracking failed:",
