@@ -1,4 +1,4 @@
-import { createClient } from "next-sanity"
+import { createClient } from "@sanity/client";
 import { sanityConfig } from "@/sanity/sanityConfig"
 
 if (!process.env.SANITY_API_WRITE_TOKEN) {

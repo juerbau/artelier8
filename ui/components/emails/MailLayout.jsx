@@ -7,7 +7,7 @@ import {
     Text,
     Img,
     Link,
-} from "@react-email/components"
+} from "react-email"
 
 export default function MailLayout({ locale = "de", children, footerNote, unsubscribeFooter }) {
     const isDe = locale === "de"

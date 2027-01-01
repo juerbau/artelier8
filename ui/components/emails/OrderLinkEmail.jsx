@@ -1,4 +1,4 @@
-import {Section, Heading, Text, Link} from "@react-email/components";
+import {Section, Heading, Text, Link} from "react-email";
 import MailLayout, {mailStyles} from "./MailLayout";
 import {orderLinkContent} from "@/lib/i18n/order/orderLinkContent";
 

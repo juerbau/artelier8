@@ -1,4 +1,4 @@
-import {Section, Heading, Text, Img} from "@react-email/components"
+import {Section, Heading, Text, Img} from "react-email"
 import MailLayout, {mailStyles} from "./MailLayout"
 
 export default function NewsletterEmail({

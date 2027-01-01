@@ -2,7 +2,7 @@ import {
     Section,
     Text,
     Link,
-} from "@react-email/components";
+} from "react-email";
 import {orderEmailContent} from "@/lib/i18n/order/orderEmailContent";
 import {orderFormContent} from "@/lib/i18n/order/orderFormContent";
 import MailLayout, {mailStyles} from "@/ui/components/emails/MailLayout";

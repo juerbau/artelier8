@@ -9,8 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@react-email/components": "^1.0.12",
-    "@react-email/render": "^2.0.7",
+    "@sanity/client": "7.22.1",
     "@sanity/image-url": "^2.0.3",
     "@upstash/ratelimit": "^2.2.0",
     "@upstash/redis": "^1.39.0",
@@ -18,10 +17,10 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.16.0",
     "motion": "^12.38.0",
-    "next": "16.2.3",
-    "next-sanity": "^12.1.0",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-email": "6.11.23",
     "react-icons": "^5.6.0",
     "resend": "^6.9.4",
     "tailwind-merge": "^3.6.0",
@@ -33,8 +32,13 @@
     "@types/node": "^25.9.1",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "16.5.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "tailwindcss": "^4"
+  },
+  "overrides": {
+    "html-to-text": {
+      "htmlparser2": "12.0.0"
+    }
   }
 }
